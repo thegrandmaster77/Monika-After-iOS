@@ -18,6 +18,11 @@ workflows:
           git -C mas fetch -q --depth 1 https://github.com/Monika-After-Story/MonikaModDev.git "$sha"
           git -C mas checkout -q FETCH_HEAD
       - name: Fetch Stockfish 8
+        
+        MAS_IOS_BUILDHOST: "1"
+        SDL_VIDEODRIVER: "dummy"
+        SDL_AUDIODRIVER: "dummy"
+
         script: |
           set -euo pipefail
           git clone -q --depth 1 --branch sf_8 https://github.com/official-stockfish/Stockfish.git stockfish
